@@ -1,0 +1,49 @@
+.bottom-nav-container {
+  position: fixed;
+  bottom: 24px;
+  width: 100%;
+  max-width: var(--mobile-width);
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0 var(--padding-x);
+}
+
+.bottom-nav {
+  background-color: var(--brand-gray-dark);
+  border-radius: var(--radius-pill);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  width: 100%;
+  max-width: 340px; /* Slightly narrower than full width */
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: var(--brand-white);
+  background-color: transparent;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+/* Inactive State: outlined dark circle with white icon */
+.nav-item:not(.active) {
+  background-color: rgba(255, 255, 255, 0.05); /* very subtle */
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--brand-white);
+}
+
+/* Active State: solid primary color */
+.nav-item.active {
+  background-color: var(--brand-primary);
+  color: var(--brand-white);
+  border-color: var(--brand-primary);
+}

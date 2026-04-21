@@ -1,0 +1,112 @@
+:root {
+  /* Figma Colors */
+  --brand-dark: #121212;
+  --brand-white: #FFFFFF;
+  --brand-primary: #FF5A16;
+  --brand-orange: #FF6F43;
+  --brand-green: #45C588;
+  --brand-purple: #DDC0FF;
+  --brand-yellow: #F5F378;
+  --brand-gray-dark: #2F2F2F;
+  --brand-gray-mid: #474747;
+  --brand-gray-light: #C3C3C3;
+  --brand-near-black: #232220;
+
+  /* Typography Sizes */
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+
+  /* Border Radii */
+  --radius-input: 12px;
+  --radius-card-sm: 16px;
+  --radius-card-lg: 24px;
+  --radius-pill: 30px;
+
+  /* Layout */
+  --mobile-width: 428px;
+  --padding-x: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--brand-near-black);
+  color: var(--brand-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: var(--mobile-width);
+  min-height: 100vh;
+  background-color: var(--brand-dark);
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  padding-bottom: 100px; /* Space for floating nav */
+}
+
+/* Typography Base */
+h1 { font-size: var(--text-3xl); font-weight: 600; }
+h2 { font-size: var(--text-2xl); font-weight: 500; }
+h3 { font-size: var(--text-xl); font-weight: 500; }
+p { font-size: var(--text-base); font-weight: 400; line-height: 1.5; }
+.caption { font-size: var(--text-xs); color: var(--brand-gray-light); }
+
+/* Buttons */
+button {
+  font-family: 'Space Grotesk', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--brand-white);
+  padding: 16px 24px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  background-color: var(--brand-orange);
+}
+
+/* Generic Cards */
+.card-lg {
+  border-radius: var(--radius-card-lg);
+  padding: 24px;
+}
+
+.card-sm {
+  border-radius: var(--radius-card-sm);
+  padding: 16px;
+}
+
+.bg-white { background-color: var(--brand-white); color: var(--brand-dark); }
+.bg-green { background-color: var(--brand-green); color: var(--brand-dark); }
+.bg-purple { background-color: var(--brand-purple); color: var(--brand-dark); }
+.bg-yellow { background-color: var(--brand-yellow); color: var(--brand-dark); }
+.bg-gray { background-color: var(--brand-gray-dark); color: var(--brand-white); }

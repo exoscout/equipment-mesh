@@ -1,0 +1,128 @@
+.inventory-page {
+  padding: 16px var(--padding-x);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.add-item-btn {
+  margin-top: 8px;
+}
+
+.inventory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 120px;
+}
+
+.inventory-section h2 {
+  font-size: var(--text-lg);
+  margin-bottom: 8px;
+}
+
+.inventory-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.available {
+  background-color: rgba(69, 197, 136, 0.2);
+  color: var(--brand-green);
+}
+
+.status-badge.lent {
+  background-color: rgba(255, 90, 22, 0.2);
+  color: var(--brand-primary);
+}
+
+.icon-btn-small {
+  background: transparent;
+  color: var(--brand-white);
+  padding: 4px;
+}
+
+.inventory-body {
+  display: flex;
+  gap: 16px;
+}
+
+.item-image-lg {
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  background-color: var(--brand-near-black);
+}
+
+.item-details-large {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  gap: 4px;
+}
+
+.trust-req {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-top: 8px;
+  background-color: var(--brand-near-black);
+  padding: 4px 8px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.lent-to {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.due-date {
+  font-size: 13px;
+  color: var(--brand-primary);
+  font-weight: 500;
+}
+
+.inventory-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.share-btn {
+  background-color: var(--brand-near-black);
+  color: var(--brand-white);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.return-btn {
+  background-color: var(--brand-primary);
+  color: var(--brand-white);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
