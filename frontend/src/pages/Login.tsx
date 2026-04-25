@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config';
 import { MapPin } from 'lucide-react';
 import './Login.css';
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 export default function Login() {
   const [email, setEmail] = useState('');

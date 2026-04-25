@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config';
 import { ArrowLeft, UploadCloud } from 'lucide-react';
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 export default function AddItem() {
   const navigate = useNavigate();
@@ -12,7 +11,7 @@ export default function AddItem() {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('Electronics');
   const [description, setDescription] = useState('');
-  const [isPublic, setIsPublic] = useState(true);
+  const [isPublic] = useState(true);
   const [priceType, setPriceType] = useState('Free');
   const [priceRate, setPriceRate] = useState(0);
   const [trustRequired, setTrustRequired] = useState(1);

@@ -1,4 +1,4 @@
-import { Plus, Settings2, Share2, MapPin } from 'lucide-react';
+import { Plus, Settings2, Share2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useUserMesh } from '../hooks/useUserMesh';
 import { useAuth } from '../context/AuthContext';

@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config';
 import { Plus, HandHeart, Send } from 'lucide-react';
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 interface ItemRequest {
   id: number;

@@ -184,7 +184,8 @@ app.get('/api/transfers/lent/:userId', authenticateToken, (req, res) => {
   db.all(`SELECT t.*, i.name as itemName, u.name as borrowerName, u.room as borrowerRoom 
           FROM transfers t JOIN items i ON t.itemId = i.id JOIN users u ON t.borrowerId = u.id 
           WHERE t.ownerId = ? AND t.status = 'active'`, [req.params.userId], (err, rows) => {
-    res.json(rows);
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
   });
 });
 
@@ -192,7 +193,8 @@ app.get('/api/transfers/borrowed/:userId', authenticateToken, (req, res) => {
   db.all(`SELECT t.*, i.name as itemName, u.name as ownerName, u.block as ownerBlock 
           FROM transfers t JOIN items i ON t.itemId = i.id JOIN users u ON t.ownerId = u.id 
           WHERE t.borrowerId = ? AND t.status = 'active'`, [req.params.userId], (err, rows) => {
-    res.json(rows);
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
   });
 });
 
@@ -200,7 +202,8 @@ app.get('/api/transfers/pending/borrower/:userId', authenticateToken, (req, res)
   db.all(`SELECT t.*, i.name as itemName, u.name as ownerName 
           FROM transfers t JOIN items i ON t.itemId = i.id JOIN users u ON t.ownerId = u.id 
           WHERE t.borrowerId = ? AND t.status = 'pending'`, [req.params.userId], (err, rows) => {
-    res.json(rows);
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
   });
 });
 

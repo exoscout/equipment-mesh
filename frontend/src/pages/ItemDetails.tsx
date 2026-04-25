@@ -2,8 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useMesh } from '../hooks/useMesh';
 import { ArrowLeft, MapPin, Shield, CheckCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-const API_BASE = 'http://192.168.137.123:8080/api';
+import { API_BASE } from '../config';
 
 export default function ItemDetails() {
   const { id } = useParams();
@@ -24,7 +23,6 @@ export default function ItemDetails() {
         },
         body: JSON.stringify({ itemId: item.id, ownerId: item.owner.id })
       });
-      const data = await res.json();
       if (res.ok) {
         alert("Borrow request sent! Now go to Scanner to finalize Handshake.");
         navigate('/borrow-flow');

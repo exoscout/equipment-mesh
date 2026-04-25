@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -14,6 +15,10 @@ import Signup from './pages/Signup';
 import AddItem from './pages/AddItem';
 import ItemDetails from './pages/ItemDetails';
 import Requests from './pages/Requests';
+
+// Capacitor imports
+import { Capacitor } from '@capacitor/core';
+import { Camera } from '@capacitor/camera';
 
 function ProtectedRoutes() {
   const { token } = useAuth();
@@ -45,6 +50,17 @@ function ProtectedRoutes() {
 }
 
 function App() {
+  useEffect(() => {
+    // Check/Request camera permissions on startup if running on a native device
+    if (Capacitor.isNativePlatform()) {
+      Camera.requestPermissions().then((result) => {
+        console.log('Camera permission result:', result);
+      }).catch(err => {
+        console.error('Error requesting camera permissions:', err);
+      });
+    }
+  }, []);
+
   return (
     <ThemeProvider>
       <AuthProvider>

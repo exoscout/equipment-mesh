@@ -8,7 +8,7 @@ import './Dashboard.css';
 export default function Dashboard() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { lentOut, borrowed, loading: userLoading } = useUserMesh(userId);
+  const { lentOut, borrowed, loading: userLoading } = useUserMesh(user?.id || 0);
   const { items: recentItems, loading: catalogLoading } = useMesh();
 
   return (

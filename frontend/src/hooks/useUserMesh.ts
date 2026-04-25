@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE } from '../config';
 import type { Item } from './useMesh';
 
 export interface Transfer {
@@ -14,8 +15,6 @@ export interface Transfer {
   status: string;
   returnDate: string;
 }
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 export function useUserMesh(userId: number) {
   const [inventory, setInventory] = useState<Item[]>([]);

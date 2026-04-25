@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Equipment Mesh</string>
+    <string name="title_activity_main">Equipment Mesh</string>
+    <string name="package_name">com.equipmentmesh.app</string>
+    <string name="custom_url_scheme">com.equipmentmesh.app</string>
+</resources>

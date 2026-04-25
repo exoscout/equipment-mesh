@@ -2,11 +2,9 @@ import { useState, useEffect } from 'react';
 import { ScanLine, QrCode, CheckCircle2 } from 'lucide-react';
 import QRCode from 'react-qr-code';
 import { Html5QrcodeScanner } from 'html5-qrcode';
-import { useUserMesh } from '../hooks/useUserMesh';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE } from '../config';
 import './BorrowFlow.css';
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 export default function BorrowFlow() {
   const [mode, setMode] = useState<'scan' | 'show'>('scan');
@@ -14,21 +12,43 @@ export default function BorrowFlow() {
   const [scanMessage, setScanMessage] = useState('');
   
   const { user, token } = useAuth();
-  const { borrowed, refetch } = useUserMesh(user?.id || 0);
 
   // Get the first pending borrowed item to generate the QR code
   // The backend was modified to return 'pending' transfers for borrower
   const [pendingTransfer, setPendingTransfer] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (user && mode === 'show') {
+      setLoading(true);
+      setError('');
+      setPendingTransfer(null);
+      
       fetch(`${API_BASE}/transfers/pending/borrower/${user.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();
+      })
       .then(data => {
-        if (data.length > 0) setPendingTransfer(data[0]);
+        if (Array.isArray(data) && data.length > 0) {
+          setPendingTransfer(data[0]);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching pending transfer:', err);
+        setError(`Failed to load pending requests: ${err.message}`);
+        setLoading(false);
       });
+    } else if (mode === 'scan') {
+      // Reset data when switching to scan mode
+      setPendingTransfer(null);
+      setError('');
     }
   }, [user, mode, token]);
 
@@ -55,7 +75,7 @@ export default function BorrowFlow() {
             alert('Network error confirming handshake.');
           }
         }, 
-        (err) => {}
+        () => {}
       );
 
       return () => {
@@ -109,7 +129,17 @@ export default function BorrowFlow() {
       ) : (
         <div className="show-section">
           <div className="card-lg bg-white qr-card">
-            {pendingTransfer ? (
+            {error && (
+              <div style={{padding: 20, textAlign: 'center', color: '#d32f2f'}}>
+                <p><strong>Error:</strong> {error}</p>
+              </div>
+            )}
+            {loading && (
+              <div style={{padding: 40, textAlign: 'center'}}>
+                <p>Loading pending requests...</p>
+              </div>
+            )}
+            {!loading && !error && pendingTransfer ? (
               <>
                 <h2>Borrow Request</h2>
                 <p className="caption">Item: {pendingTransfer.itemName}</p>
@@ -118,7 +148,7 @@ export default function BorrowFlow() {
                 </div>
                 <p className="instruction-dark">Show this to the owner to confirm the transfer.</p>
               </>
-            ) : (
+            ) : !loading && !error && (
               <div style={{padding: 40, textAlign: 'center'}}>
                 <h3 style={{color: 'var(--brand-dark)'}}>No Pending Requests</h3>
                 <p className="caption" style={{color: '#666'}}>Request to borrow an item from the Catalog first.</p>

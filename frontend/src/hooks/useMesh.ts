@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE } from '../config';
 
 export interface User {
   id: number;
@@ -23,8 +24,6 @@ export interface Item {
   priceRate: number;
   distance?: number; // Calculated on client
 }
-
-const API_BASE = 'http://192.168.137.123:8080/api';
 
 // Helper to calculate distance in meters (Haversine formula)
 function getDistanceFromLatLonInM(lat1: number, lon1: number, lat2: number, lon2: number) {
